@@ -1,0 +1,8 @@
+{
+  "name": "b2b-ceo-blueprint",
+  "version": "1.0.0",
+  "description": "FTS Viral Video Blueprint for B2B CEOs & Founders",
+  "scripts": {
+    "start": "npx serve ."
+  }
+}

@@ -1,0 +1,487 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FTS Viral Video Blueprint for B2B CEOs & Founders</title>
+    <meta name="description" content="How B2B Leaders Turn Authority Into Pipeline Without Becoming Full-Time Content Creators">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { 
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif; 
+            background: #0f172a; 
+            color: #e2e8f0; 
+            line-height: 1.7; 
+            font-size: 17px; 
+        }
+        
+        /* Hero Section */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 60px 24px;
+            background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+            position: relative;
+        }
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; right: 0; bottom: 0;
+            background: radial-gradient(circle at 30% 20%, rgba(16, 185, 129, 0.1) 0%, transparent 50%),
+                        radial-gradient(circle at 70% 80%, rgba(251, 191, 36, 0.08) 0%, transparent 50%);
+            pointer-events: none;
+        }
+        .hero-content { position: relative; z-index: 1; max-width: 800px; }
+        .badge {
+            display: inline-block;
+            background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+            color: white;
+            padding: 10px 24px;
+            border-radius: 25px;
+            font-size: 12px;
+            font-weight: 700;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            margin-bottom: 32px;
+        }
+        .hero h1 {
+            font-size: clamp(36px, 8vw, 64px);
+            font-weight: 800;
+            margin-bottom: 24px;
+            line-height: 1.1;
+        }
+        .hero h1 .accent { color: #34d399; }
+        .hero-subtitle {
+            font-size: clamp(18px, 3vw, 22px);
+            color: #94a3b8;
+            margin-bottom: 48px;
+            max-width: 600px;
+        }
+        .hero-stats {
+            display: flex;
+            gap: 48px;
+            justify-content: center;
+            flex-wrap: wrap;
+            margin-bottom: 48px;
+        }
+        .hero-stat { text-align: center; }
+        .hero-stat-number { font-size: 42px; font-weight: 800; color: #fbbf24; }
+        .hero-stat-label { font-size: 12px; color: #94a3b8; text-transform: uppercase; letter-spacing: 1px; }
+        
+        /* Content Sections */
+        .section {
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 80px 24px;
+        }
+        .section-dark {
+            background: #1e293b;
+            max-width: 100%;
+        }
+        .section-dark .section-inner {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        .section-number {
+            font-size: 14px;
+            color: #10b981;
+            font-weight: 700;
+            letter-spacing: 3px;
+            margin-bottom: 12px;
+        }
+        .section h2 {
+            font-size: clamp(28px, 5vw, 40px);
+            font-weight: 800;
+            margin-bottom: 24px;
+            line-height: 1.2;
+        }
+        .section h2 .accent { color: #10b981; }
+        .lead {
+            font-size: 20px;
+            color: #94a3b8;
+            margin-bottom: 32px;
+        }
+        p { margin-bottom: 20px; color: #cbd5e1; }
+        h3 {
+            font-size: 20px;
+            font-weight: 700;
+            color: #10b981;
+            margin: 40px 0 16px;
+        }
+        ul { margin: 20px 0 20px 24px; }
+        li { margin-bottom: 12px; color: #cbd5e1; }
+        
+        /* Boxes */
+        .problem-box {
+            background: rgba(239, 68, 68, 0.1);
+            border-left: 4px solid #ef4444;
+            padding: 24px;
+            margin: 32px 0;
+            border-radius: 0 12px 12px 0;
+        }
+        .problem-box p { color: #fca5a5; margin: 0; }
+        .solution-box {
+            background: rgba(34, 197, 94, 0.1);
+            border-left: 4px solid #22c55e;
+            padding: 24px;
+            margin: 32px 0;
+            border-radius: 0 12px 12px 0;
+        }
+        .solution-box p { color: #86efac; margin: 0; }
+        .insight-box {
+            background: linear-gradient(135deg, rgba(16, 185, 129, 0.15) 0%, rgba(5, 150, 105, 0.1) 100%);
+            border: 2px solid #10b981;
+            padding: 28px;
+            margin: 32px 0;
+            border-radius: 16px;
+        }
+        .insight-box h4 {
+            color: #34d399;
+            font-size: 11px;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            margin-bottom: 12px;
+        }
+        .insight-box p { color: #a7f3d0; font-size: 20px; font-weight: 600; margin: 0; }
+        
+        /* Stats Grid */
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            margin: 32px 0;
+        }
+        .stat-card {
+            background: rgba(255,255,255,0.05);
+            border: 1px solid rgba(255,255,255,0.1);
+            border-radius: 16px;
+            padding: 28px;
+            text-align: center;
+        }
+        .stat-card-number { font-size: 36px; font-weight: 800; color: #10b981; }
+        .stat-card-label { font-size: 12px; color: #94a3b8; text-transform: uppercase; letter-spacing: 1px; margin-top: 8px; }
+        
+        /* Process Steps */
+        .process-steps { margin: 40px 0; }
+        .process-step {
+            display: flex;
+            gap: 20px;
+            margin-bottom: 28px;
+            align-items: flex-start;
+        }
+        .step-number {
+            width: 56px;
+            height: 56px;
+            background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: 800;
+            font-size: 22px;
+            flex-shrink: 0;
+        }
+        .step-content h4 { font-size: 18px; font-weight: 700; color: #f8fafc; margin-bottom: 8px; }
+        .step-content p { margin: 0; color: #94a3b8; }
+        
+        /* Case Studies */
+        .cases-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 20px;
+            margin: 40px 0;
+        }
+        .case-tile {
+            background: linear-gradient(135deg, #1e1e2e 0%, #2a2a3e 100%);
+            border-radius: 16px;
+            padding: 24px;
+            border: 1px solid rgba(255,255,255,0.1);
+        }
+        .case-tile-name { font-size: 16px; font-weight: 700; color: #f8fafc; }
+        .case-tile-company { font-size: 14px; color: #34d399; font-weight: 600; margin-bottom: 16px; }
+        .case-tile-stats { display: flex; gap: 20px; }
+        .case-tile-stat .stat-num { font-size: 24px; font-weight: 800; color: #22c55e; }
+        .case-tile-stat .stat-label { font-size: 10px; color: #94a3b8; text-transform: uppercase; letter-spacing: 0.5px; }
+        
+        /* CTA Section */
+        .cta-section {
+            text-align: center;
+            padding: 100px 24px;
+            background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+        }
+        .cta-section h2 {
+            font-size: clamp(32px, 6vw, 48px);
+            font-weight: 800;
+            margin-bottom: 20px;
+        }
+        .cta-section p {
+            color: #94a3b8;
+            font-size: 20px;
+            max-width: 500px;
+            margin: 0 auto 40px;
+        }
+        .cta-buttons { display: flex; gap: 16px; justify-content: center; flex-wrap: wrap; }
+        .cta-button {
+            display: inline-block;
+            background: #fbbf24;
+            color: #1a1a2e;
+            padding: 18px 36px;
+            border-radius: 10px;
+            font-weight: 700;
+            font-size: 16px;
+            text-decoration: none;
+            transition: all 0.2s;
+        }
+        .cta-button:hover { transform: translateY(-2px); box-shadow: 0 8px 30px rgba(251, 191, 36, 0.3); }
+        .cta-secondary {
+            background: transparent;
+            border: 2px solid #10b981;
+            color: #10b981;
+        }
+        .cta-secondary:hover { background: rgba(16, 185, 129, 0.1); box-shadow: 0 8px 30px rgba(16, 185, 129, 0.2); }
+        
+        /* Floating CTA */
+        .floating-cta {
+            position: fixed;
+            bottom: 24px;
+            right: 24px;
+            z-index: 1000;
+            background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+            color: white;
+            padding: 16px 28px;
+            border-radius: 50px;
+            font-size: 15px;
+            font-weight: 700;
+            text-decoration: none;
+            box-shadow: 0 8px 30px rgba(16, 185, 129, 0.4);
+            transition: all 0.3s ease;
+        }
+        .floating-cta:hover { transform: translateY(-3px); box-shadow: 0 12px 40px rgba(16, 185, 129, 0.5); }
+        
+        /* Footer */
+        .footer {
+            text-align: center;
+            padding: 40px 24px;
+            border-top: 1px solid rgba(255,255,255,0.1);
+        }
+        .footer p { color: #64748b; font-size: 14px; margin: 0; }
+        .footer a { color: #10b981; text-decoration: none; }
+        
+        @media (max-width: 640px) {
+            .hero-stats { gap: 32px; }
+            .process-step { flex-direction: column; align-items: center; text-align: center; }
+            .floating-cta { bottom: 16px; right: 16px; left: 16px; text-align: center; }
+        }
+    </style>
+</head>
+<body>
+    <a href="https://calendly.com/chad-fts/videxp" class="floating-cta" target="_blank">📞 Get Your 30-Topic Content Plan</a>
+    
+    <!-- Hero -->
+    <section class="hero">
+        <div class="hero-content">
+            <div class="badge">For B2B CEOs & Founders</div>
+            <h1>The FTS Viral Video<br><span class="accent">Blueprint</span></h1>
+            <p class="hero-subtitle">How B2B Leaders Turn Authority Into Pipeline Without Becoming Full-Time Content Creators</p>
+            <div class="hero-stats">
+                <div class="hero-stat"><div class="hero-stat-number">70M+</div><div class="hero-stat-label">Views Generated</div></div>
+                <div class="hero-stat"><div class="hero-stat-number">100+</div><div class="hero-stat-label">CEOs Served</div></div>
+                <div class="hero-stat"><div class="hero-stat-number">6</div><div class="hero-stat-label">Platforms</div></div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Section 1: The Problem -->
+    <section class="section">
+        <div class="section-number">01</div>
+        <h2>The <span class="accent">Invisible</span> CEO Problem</h2>
+        <p class="lead">You're building something valuable. But the market can't see it.</p>
+        
+        <p>You've spent years developing expertise. Building products. Solving real problems for real businesses. Your track record speaks for itself.</p>
+        
+        <p>But here's the uncomfortable truth:</p>
+        
+        <p>Your competitors with half your expertise are closing deals you never even heard about. Why? Because they're visible. They're showing up in feeds, in inboxes, in conversations. When prospects think about your category, your competitors' faces come to mind first.</p>
+        
+        <div class="problem-box">
+            <p><strong>The problem isn't your product or your expertise.</strong> It's that B2B buying has fundamentally changed. 70% of the buyer's journey happens before they ever talk to sales. If you're not part of that journey, you're not part of the consideration set.</p>
+        </div>
+        
+        <h3>What Changed in B2B Buying</h3>
+        <p>Decision-makers don't want to talk to salespeople anymore. They want to research on their own. They want to feel confident before reaching out. They're looking for:</p>
+        <ul>
+            <li>People who clearly understand their problems (not just products)</li>
+            <li>Thought leaders who share valuable insights freely</li>
+            <li>CEOs they feel like they "know" before the first call</li>
+            <li>Companies led by visible, credible founders</li>
+        </ul>
+        
+        <div class="insight-box">
+            <h4>The Insight</h4>
+            <p>The CEO who shows up consistently becomes the safe choice. Familiarity builds trust. Trust shortens sales cycles.</p>
+        </div>
+    </section>
+    
+    <!-- Section 2: Why It Works -->
+    <section class="section section-dark">
+        <div class="section-inner">
+            <div class="section-number">02</div>
+            <h2>Why CEO Content <span class="accent">Works</span></h2>
+            <p class="lead">The numbers don't lie. And they're heavily in your favor.</p>
+            
+            <h3>People Buy from People</h3>
+            <p>Company pages get 2% of the engagement that personal profiles get. Your buyers don't want to follow brands. They want to follow leaders.</p>
+            
+            <h3>Authority Compounds</h3>
+            <p>Every piece of content builds on the last. Your 50th video has more impact than your first because it's backed by 49 others.</p>
+            
+            <h3>It's a Defensible Moat</h3>
+            <p>Your competitors can copy your features. They can't copy YOU. Your perspective, your stories, your voice.</p>
+            
+            <h3>The Algorithm Rewards Consistency</h3>
+            <p>LinkedIn, YouTube, and every other platform push content from creators who show up regularly. Sporadic posting gets buried.</p>
+            
+            <div class="stats-grid">
+                <div class="stat-card"><div class="stat-card-number">73%</div><div class="stat-card-label">of B2B buyers watch video during research</div></div>
+                <div class="stat-card"><div class="stat-card-number">4x</div><div class="stat-card-label">more likely to buy from thought leaders</div></div>
+                <div class="stat-card"><div class="stat-card-number">62%</div><div class="stat-card-label">of execs watch work videos weekly</div></div>
+            </div>
+            
+            <div class="solution-box">
+                <p><strong>The bottom line:</strong> B2B CEOs who create content consistently close larger deals, faster, with less friction in the sales process.</p>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Section 3: The System -->
+    <section class="section">
+        <div class="section-number">03</div>
+        <h2>The <span class="accent">FTS Viral Video</span> System</h2>
+        <p class="lead">One hour of your time per month. 60-120 pieces of content. Six platforms. Zero burnout.</p>
+        
+        <p>You didn't build a company to become a content creator. But you need the visibility that content creates. Here's how we solve that paradox.</p>
+        
+        <div class="process-steps">
+            <div class="process-step">
+                <div class="step-number">1</div>
+                <div class="step-content">
+                    <h4>One Monthly Interview</h4>
+                    <p>60 minutes on a call. We ask smart questions about your expertise, your contrarian takes, your lessons learned. You talk. We record.</p>
+                </div>
+            </div>
+            <div class="process-step">
+                <div class="step-number">2</div>
+                <div class="step-content">
+                    <h4>We Extract the Gold</h4>
+                    <p>Our team identifies the most compelling moments, insights, and stories. We know what performs because we've generated 70M+ views.</p>
+                </div>
+            </div>
+            <div class="process-step">
+                <div class="step-number">3</div>
+                <div class="step-content">
+                    <h4>We Create 60-120 Pieces</h4>
+                    <p>Short-form videos. Long-form clips. Written posts. Quote graphics. Carousels. All from that single conversation.</p>
+                </div>
+            </div>
+            <div class="process-step">
+                <div class="step-number">4</div>
+                <div class="step-content">
+                    <h4>We Distribute Everywhere</h4>
+                    <p>LinkedIn. YouTube. TikTok. Instagram. X. Facebook. You show up on all six platforms without touching any of them.</p>
+                </div>
+            </div>
+        </div>
+        
+        <div class="insight-box">
+            <h4>The Math</h4>
+            <p>1 hour of your time → 30 days of content → 6 platforms → showing up everywhere your buyers already are.</p>
+        </div>
+    </section>
+    
+    <!-- Section 4: Results -->
+    <section class="section section-dark">
+        <div class="section-inner">
+            <div class="section-number">04</div>
+            <h2>Real <span class="accent">Results</span></h2>
+            <p class="lead">CEOs and founders using the FTS Viral Video System.</p>
+            
+            <div class="cases-grid">
+                <div class="case-tile">
+                    <div class="case-tile-name">JONNY RUCK</div>
+                    <div class="case-tile-company">Intelliactions</div>
+                    <div class="case-tile-stats">
+                        <div class="case-tile-stat"><span class="stat-num">1.2M</span><span class="stat-label">Views</span></div>
+                        <div class="case-tile-stat"><span class="stat-num">17K</span><span class="stat-label">Followers</span></div>
+                        <div class="case-tile-stat"><span class="stat-num">120</span><span class="stat-label">Days</span></div>
+                    </div>
+                </div>
+                <div class="case-tile">
+                    <div class="case-tile-name">MIKE SINGLETARY</div>
+                    <div class="case-tile-company">Zindo</div>
+                    <div class="case-tile-stats">
+                        <div class="case-tile-stat"><span class="stat-num">600K</span><span class="stat-label">Views</span></div>
+                        <div class="case-tile-stat"><span class="stat-num">10K</span><span class="stat-label">Followers</span></div>
+                        <div class="case-tile-stat"><span class="stat-num">120</span><span class="stat-label">Days</span></div>
+                    </div>
+                </div>
+                <div class="case-tile">
+                    <div class="case-tile-name">ALICIA KATZ POLLOCK</div>
+                    <div class="case-tile-company">Royalwise</div>
+                    <div class="case-tile-stats">
+                        <div class="case-tile-stat"><span class="stat-num">35K</span><span class="stat-label">Subscribers</span></div>
+                        <div class="case-tile-stat"><span class="stat-num">200</span><span class="stat-label">Days</span></div>
+                    </div>
+                </div>
+                <div class="case-tile">
+                    <div class="case-tile-name">APRIL DAVIS</div>
+                    <div class="case-tile-company">LUMA Matchmaking</div>
+                    <div class="case-tile-stats">
+                        <div class="case-tile-stat"><span class="stat-num">400K</span><span class="stat-label">Views</span></div>
+                        <div class="case-tile-stat"><span class="stat-num">15K</span><span class="stat-label">Followers</span></div>
+                        <div class="case-tile-stat"><span class="stat-num">120</span><span class="stat-label">Days</span></div>
+                    </div>
+                </div>
+                <div class="case-tile">
+                    <div class="case-tile-name">ANDREW MCCONNELL</div>
+                    <div class="case-tile-company">Alively</div>
+                    <div class="case-tile-stats">
+                        <div class="case-tile-stat"><span class="stat-num">13K</span><span class="stat-label">Subscribers</span></div>
+                        <div class="case-tile-stat"><span class="stat-num">90</span><span class="stat-label">Days</span></div>
+                    </div>
+                </div>
+                <div class="case-tile">
+                    <div class="case-tile-name">MARTIN ROWINSKI</div>
+                    <div class="case-tile-company">Boardsi</div>
+                    <div class="case-tile-stats">
+                        <div class="case-tile-stat"><span class="stat-num">40K</span><span class="stat-label">Subscribers</span></div>
+                        <div class="case-tile-stat"><span class="stat-num">120</span><span class="stat-label">Days</span></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- CTA Section -->
+    <section class="cta-section">
+        <h2>Ready to Become<br>Impossible to Ignore?</h2>
+        <p>Stop being the best-kept secret in your industry. Start showing up everywhere your buyers are looking.</p>
+        <div class="cta-buttons">
+            <a href="https://calendly.com/chad-fts/videxp" class="cta-button">Book a Strategy Call</a>
+            <a href="https://content-reach-calculator.vercel.app" class="cta-button cta-secondary">Calculate Your Reach Gap</a>
+        </div>
+    </section>
+    
+    <!-- Footer -->
+    <footer class="footer">
+        <p>© 2026 Y8LO Brands Inc. — <a href="https://ftspod.com">Failing to Success</a></p>
+    </footer>
+</body>
+</html>
